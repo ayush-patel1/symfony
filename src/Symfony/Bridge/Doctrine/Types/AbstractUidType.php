@@ -9,14 +9,14 @@
  * file that was distributed with this source code.
  */
 
-namespace Symfony\Bridge\Doctrine\Types;
+namespace Symfony\\Bridge\\Doctrine\\Types;
 
-use Doctrine\DBAL\Platforms\AbstractPlatform;
-use Doctrine\DBAL\Types\ConversionException;
-use Doctrine\DBAL\Types\Exception\InvalidType;
-use Doctrine\DBAL\Types\Exception\ValueNotConvertible;
-use Doctrine\DBAL\Types\Type;
-use Symfony\Component\Uid\AbstractUid;
+use Doctrine\\DBAL\\Platforms\\AbstractPlatform;
+use Doctrine\\DBAL\\Types\\ConversionException;
+use Doctrine\\DBAL\\Types\\Exception\\InvalidType;
+use Doctrine\\DBAL\\Types\\Exception\\ValueNotConvertible;
+use Doctrine\\DBAL\\Types\\Type;
+use Symfony\\Component\\Uid\\AbstractUid;
 
 abstract class AbstractUidType extends Type
 {
@@ -46,13 +46,13 @@ abstract class AbstractUidType extends Type
             return $value;
         }
 
-        if (!\is_string($value)) {
+        if (!\\is_string($value)) {
             $this->throwInvalidType($value);
         }
 
         try {
             return $this->getUidClass()::fromString($value);
-        } catch (\InvalidArgumentException $e) {
+        } catch (\\InvalidArgumentException $e) {
             $this->throwValueNotConvertible($value, $e);
         }
     }
@@ -65,20 +65,30 @@ abstract class AbstractUidType extends Type
         $toString = PlatformHelper::hasNativeGuidType($platform) ? 'toRfc4122' : 'toBinary';
 
         if ($value instanceof AbstractUid) {
-            return $value->$toString();
+            $uid = $value->$toString();
+
+            if (!$value instanceof ($uidClass = $this->getUidClass())) {
+                try {
+                    $uidClass::fromString($uid);
+                } catch (\\InvalidArgumentException $e) {
+                    $this->throwValueNotConvertible($value, $e);
+                }
+            }
+
+            return $uid;
         }
 
         if (null === $value || '' === $value) {
             return null;
         }
 
-        if (!\is_string($value)) {
+        if (!\\is_string($value)) {
             $this->throwInvalidType($value);
         }
 
         try {
             return $this->getUidClass()::fromString($value)->$toString();
-        } catch (\InvalidArgumentException $e) {
+        } catch (\\InvalidArgumentException $e) {
             $this->throwValueNotConvertible($value, $e);
         }
     }
@@ -93,7 +103,7 @@ abstract class AbstractUidType extends Type
         throw InvalidType::new($value, static::class, ['null', 'string', AbstractUid::class]);
     }
 
-    private function throwValueNotConvertible(mixed $value, \Throwable $previous): never
+    private function throwValueNotConvertible(mixed $value, \\Throwable $previous): never
     {
         throw ValueNotConvertible::new($value, static::class, null, $previous);
     }
