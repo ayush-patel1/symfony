@@ -9,16 +9,16 @@
  * file that was distributed with this source code.
  */
 
-namespace Symfony\\Bridge\\Doctrine\\Tests\\Types;
+namespace Symfony\Bridge\Doctrine\Tests\Types;
 
-use Doctrine\\DBAL\\Platforms\\PostgreSQLPlatform;
-use Doctrine\\DBAL\\Types\\ConversionException;
-use Doctrine\\DBAL\\Types\\Type;
-use PHPUnit\\Framework\\TestCase;
-use Symfony\\Bridge\\Doctrine\\Types\\AbstractUidType;
-use Symfony\\Component\\Uid\\Uuid;
-use Symfony\\Component\\Uid\\UuidV4;
-use Symfony\\Component\\Uid\\UuidV7;
+use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
+use Doctrine\DBAL\Types\ConversionException;
+use Doctrine\DBAL\Types\Type;
+use PHPUnit\Framework\TestCase;
+use Symfony\Bridge\Doctrine\Types\AbstractUidType;
+use Symfony\Component\Uid\Uuid;
+use Symfony\Component\Uid\UuidV4;
+use Symfony\Component\Uid\UuidV7;
 
 final class AbstractUidTypeTest extends TestCase
 {
@@ -42,7 +42,7 @@ final class AbstractUidTypeTest extends TestCase
     {
         $this->expectException(ConversionException::class);
 
-        $this->type->convertToDatabaseValue(new \\stdClass(), new PostgreSQLPlatform());
+        $this->type->convertToDatabaseValue(new \stdClass(), new PostgreSQLPlatform());
     }
 
     public function testInvalidValueConversionWithoutGetName()
